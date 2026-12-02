@@ -1,120 +1,222 @@
-# FloodSense AI — Data Sources & Feasibility Research
+# FloodSense AI - Tamil Nadu Statewide Data Source Research
 
-## 1. Research Objective
+## 1. Project Overview
 
-Identify accessible datasets and data sources required to build the FloodSense AI prototype.
+Project: FloodSense AI
 
-## 2. Required Data Categories
+Domain: Disaster Management
 
-### Rainfall and Weather
+Pilot Coverage: Tamil Nadu, India
 
-Purpose:
-- Flood-risk estimation.
-- Rainfall accumulation analysis.
-- Forecast-based scenarios.
-- Historical rainfall comparisons.
+Focus:
+AI-powered real-time flood risk detection, prediction
+and emergency coordination.
 
-Potential sources:
-- India Meteorological Department (IMD).
-- India Open Government Data (data.gov.in).
-- IMD gridded rainfall.
-- NASA Global Precipitation Measurement (GPM).
+Initial Testing Regions:
+1. Karur - Tiruchirappalli
+2. Chennai - Tiruvallur
+3. Tirunelveli - Thoothukudi
 
-Status: Sources identified; access and integration to be verified.
+Long-term Goal:
+Expand the system across Tamil Nadu districts.
 
-### Geography and Terrain
+## 2. Official Data Sources
 
-Purpose:
-- Geographic visualization.
-- Low-lying area analysis.
-- Elevation and slope features.
-- Flood impact mapping.
+### 2.1 India Meteorological Department (IMD)
 
-Potential sources:
-- OpenStreetMap.
-- Bhuvan / NRSC.
-- USGS EarthExplorer.
+Website:
+https://api.imd.gov.in/public/api_reference.html
 
-Status: Sources identified; data selection pending.
+Required data:
+- District-wise rainfall
+- State-wise rainfall
+- Five-day rainfall forecasts
+- District weather warnings
+- Current weather observations
+- AWS/ARG observations
 
-### Infrastructure
+Application:
+Rainfall monitoring and early warning indicators.
 
-Required:
-- Roads.
-- Bridges.
-- Hospitals.
-- Schools.
-- Shelters.
-- Critical facilities.
+### 2.2 Tamil Nadu Surface Water and Ground Water Department
 
-Potential source:
-- OpenStreetMap.
-- Local government information.
-- Manually curated sample data.
+Official data portal:
+https://nwdp.nwic.gov.in/
 
-Status: To be collected for the selected pilot area.
+Required datasets:
 
-### Citizen Reports
+A. Hourly Rainfall Telemetry
+https://nwdp.nwic.gov.in/en/dataset/rainfall-telemetry-hourly-tamil-nadu-sw-gw
 
-Required fields:
-- Report ID.
-- Location.
-- Timestamp.
-- Severity.
-- Description.
-- Evidence reference (optional).
+B. Hourly River Water Levels
+https://nwdp.nwic.gov.in/dataset/river-water-level-telemetry-hourly-tamil-nadu-sw-and-gw-department
 
-Source:
-- FloodSense AI reporting interface.
+C. Daily River Discharge
+https://nwdp.nwic.gov.in/en/dataset/river-discharge-manual-dailly-tamil-nadu-surface-water-groundwater-department
 
-Status: We will generate sample reports for testing.
+Required information:
+- Station ID
+- Observation timestamp
+- District and location
+- Rainfall measurements
+- River water levels
+- River discharge
 
-### Emergency Requests and Resources
+Application:
+Hydrological monitoring and flood-risk analysis.
 
-Required:
-- Request location.
-- Urgency.
-- Severity.
-- Vulnerability indicators.
-- Team/resource availability.
+Note:
+Verify individual station locations, district coverage,
+measurement availability and data access before integration.
 
-Source:
-- Simulated prototype dataset.
+### 2.3 Central Water Commission (CWC)
 
-Status: Sample data will be created.
+Website:
+https://nwdp.nwic.gov.in/
 
-## 3. Initial Data Strategy
+Dataset:
+River Water Level - Telemetry Hourly
 
-We will not depend on all real-world data sources for our first prototype.
+Application:
+Additional river-level observations and historical
+hydrological analysis.
 
-Initial development will use:
-- Sample rainfall records.
-- Simulated forecasts.
-- OpenStreetMap geographic data where available.
-- Sample citizen reports.
-- Sample emergency requests.
-- Sample rescue resources.
+The Cauvery dataset is a candidate for our initial
+river-system validation.
 
-Real data integration will be added after the MVP is working.
+### 2.4 National Remote Sensing Centre (NRSC)
 
-## 4. Data Limitations
+Website:
+https://www.nrsc.gov.in/nrscnew/Apps_DMS.php
 
-- Data availability may differ by region.
-- Historical rainfall may not provide street-level prediction.
-- Citizen reports may be inaccurate or incomplete.
-- Infrastructure maps may be incomplete or outdated.
-- Simulated data must be clearly identified.
-- Risk scores are prototype estimates, not official flood warnings.
+Required information:
+- Historical flood maps
+- Flood inundation maps
+- Flood duration maps
+- Flood hazard information
+- Satellite-based flood monitoring
 
-## 5. Research Status
+Application:
+Flood-affected area identification and validation.
 
-Status: Initial sources identified.
+### 2.5 ISRO Bhuvan
 
-Next steps:
-1. Select the SIH problem statement.
-2. Choose a pilot location.
-3. Verify data access and formats.
-4. Obtain sample datasets.
-5. Create the first dataset inventory.
-6. Document data quality and limitations.
-7.
+Website:
+https://bhuvan.nrsc.gov.in/
+
+Required information:
+- Digital Elevation Models
+- Terrain information
+- Drainage networks
+- Water bodies
+- Geographic information
+
+Application:
+Geospatial flood-risk analysis.
+
+### 2.6 Tamil Nadu District Administrations
+
+Required information:
+- District Disaster Management Plans
+- Vulnerable-area maps
+- First-responder information
+- Relief centres
+- Rescue resources
+- Emergency coordination details
+
+Application:
+Local emergency response and risk-zone validation.
+
+## 3. Initial Pilot Regions
+
+Phase 1:
+Karur - Tiruchirappalli
+Focus: Cauvery river system.
+
+Phase 2:
+Chennai - Tiruvallur
+Focus: Urban and riverine flooding.
+
+Phase 3:
+Tirunelveli - Thoothukudi
+Focus: Southern river basins and rainfall.
+
+Phase 4:
+Other Tamil Nadu districts.
+Focus: Statewide expansion.
+
+These are proposed testing regions and require
+validation using official historical and geographic data.
+
+## 4. Data Integration Strategy
+
+| Data | Provider | Purpose |
+|------|----------|---------|
+| Rainfall | IMD | Rainfall analysis |
+| Hourly rainfall | TN SW-GW | Local monitoring |
+| River levels | TN SW-GW / CWC | River monitoring |
+| River discharge | TN SW-GW | Hydrological analysis |
+| Weather forecast | IMD | Early warning |
+| Flood maps | NRSC | Inundation validation |
+| Terrain | Bhuvan | Geographic analysis |
+| Emergency resources | District administration | Response coordination |
+
+## 5. Data Quality and Validation
+
+Before integration:
+
+1. Verify official source.
+2. Verify geographic coverage.
+3. Check observation timestamps.
+4. Check measurement units.
+5. Identify missing values.
+6. Check update frequency.
+7. Verify historical coverage.
+8. Record source attribution.
+9. Distinguish historical from live data.
+10. Validate predictions against observations.
+
+## 6. Proposed Technical Architecture
+
+Frontend:
+React + Vite
+
+Backend:
+Java + Spring Boot
+
+Database:
+SQLite for initial prototype.
+
+Mapping:
+Leaflet + OpenStreetMap.
+
+Data Processing:
+Java-based data ingestion and validation.
+
+Prediction:
+Flood-risk scoring followed by a validated
+prediction model.
+
+## 7. Research Limitations
+
+- Statewide station coverage requires verification.
+- Not every dataset provides live observations.
+- API access and authentication requirements
+  need investigation.
+- District-level flood histories may vary in format.
+- Elevation and drainage data require preprocessing.
+- Emergency resource information must be verified.
+
+## 8. Research Conclusion
+
+FloodSense AI will investigate the integration of
+official meteorological, hydrological, satellite and
+geospatial data.
+
+The initial prototype will focus on three geographical
+clusters before expanding across Tamil Nadu.
+
+The system will combine rainfall observations,
+river-level information, geographic characteristics
+and historical flood information to support
+flood-risk assessment and emergency coordination.
